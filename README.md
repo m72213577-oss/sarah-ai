@@ -1,2 +1,2 @@
-# sara-ai
+# sarah-ai
 My personal AI assistant SARAH
