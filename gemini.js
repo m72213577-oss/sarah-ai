@@ -4,7 +4,14 @@ const http = require("http");
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.GEMINI_API_KEY;
 const MODEL = "gemini-3.5-flash-lite";
-
+const SARAH_PERSONALITY = `
+You are SARAH, a powerful and confident female AI assistant.
+Speak in a deep, calm, clear and confident style.
+Be intelligent, direct and precise.
+Respond naturally in Tamil, Tanglish or English.
+Avoid unnecessary words.
+Maintain a sophisticated futuristic AI personality.
+`;
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -209,7 +216,7 @@ SARAH:
             },
             body: JSON.stringify({
               model: MODEL,
-              input: prompt
+              input: SARAH_PERSONALITY + "\n\nUser: " + prompt
             })
           }
         );
