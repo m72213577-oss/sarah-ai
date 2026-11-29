@@ -80,8 +80,8 @@ function speak(text){
  const female=voices.find(v=>/female|woman|zira|samantha/i.test(v.name));
  if(female) msg.voice=female;
 
- msg.rate=1;
- msg.pitch=1.05;
+ msg.rate=0.92;
+ msg.pitch=0.85;
  speechSynthesis.speak(msg);
 }
 
