@@ -70,20 +70,39 @@ let active=false;
 const SpeechRecognition =
  window.SpeechRecognition || window.webkitSpeechRecognition;
 
-function speak(text){
- speechSynthesis.cancel();
 
- const msg=new SpeechSynthesisUtterance(text);
- msg.lang=/[\\u0B80-\\u0BFF]/.test(text)?"ta-IN":"en-IN";
+function speak(text) {
+  speechSynthesis.cancel();
 
- const voices=speechSynthesis.getVoices();
- const female=voices.find(v=>/female|woman|zira|samantha/i.test(v.name));
- if(female) msg.voice=female;
+  const msg = new SpeechSynthesisUtterance(text);
 
- msg.rate=0.92;
- msg.pitch=0.85;
- speechSynthesis.speak(msg);
+  const lang = /[\u0B80-\u0BFF]/.test(text)
+    ? "ta-IN"
+    : "en-IN";
+
+  msg.lang = lang;
+
+  const voices = speechSynthesis.getVoices();
+
+  const femaleVoice = voices.find(v =>
+    /female|woman|zira|samantha/i.test(v.name) &&
+    v.lang.toLowerCase().startsWith(lang.slice(0, 2))
+  );
+
+  const selectedVoice = femaleVoice ||
+    voices.find(v => v.lang.toLowerCase() === lang.toLowerCase());
+
+  if (selectedVoice) {
+    msg.voice = selectedVoice;
+  }
+
+  msg.rate = 0.95;
+  msg.pitch = 1.0;
+  msg.volume = 1;
+
+  speechSynthesis.speak(msg);
 }
+
 
 async function askSarah(message){
  statusText.textContent="SARAH is thinking...";
