@@ -89,8 +89,9 @@ function speak(text) {
     v.lang.toLowerCase().startsWith(lang.slice(0, 2))
   );
 
-  const selectedVoice = femaleVoice ||
-    voices.find(v => v.lang.toLowerCase() === lang.toLowerCase());
+  const selectedVoice = femaleVoice || voices.find(
+  v => v.lang.toLowerCase() === lang.toLowerCase()
+);
 
   if (selectedVoice) {
     msg.voice = selectedVoice;
