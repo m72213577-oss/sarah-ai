@@ -40,6 +40,19 @@ button,select{
 }
 button{cursor:pointer}
 #status{color:#9adcf8;min-height:25px;margin:20px}
+.orb.idle {
+  animation: pulse 2s infinite alternate;
+}
+
+.orb.listening {
+  animation: pulse 0.5s infinite alternate;
+  box-shadow: 0 0 60px #00eaff;
+}
+
+.orb.speaking {
+  animation: pulse 0.8s infinite alternate;
+  box-shadow: 0 0 60px #a855f7;
+}
 </style>
 </head>
 <body>
