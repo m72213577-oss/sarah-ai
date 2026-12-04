@@ -75,6 +75,7 @@ const statusText=document.getElementById("status");
 const talk=document.getElementById("talk");
 const stop=document.getElementById("stop");
 const language=document.getElementById("language");
+const orb = document.querySelector(".orb");
 
 let history = [];
 
