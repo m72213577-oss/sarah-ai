@@ -63,7 +63,15 @@ const talk=document.getElementById("talk");
 const stop=document.getElementById("stop");
 const language=document.getElementById("language");
 
-let history=[];
+let history = [];
+
+try {
+  history = JSON.parse(
+    localStorage.getItem("sarahHistory") || "[]"
+  );
+} catch (error) {
+  history = [];
+}
 let recognition=null;
 let active=false;
 
@@ -124,6 +132,7 @@ async function askSarah(message){
   history.push({role:"assistant",text:answer});
 
   if(history.length>20) history=history.slice(-20);
+  localStorage.setItem("sarahHistory", JSON.stringify(history));
 
   statusText.textContent="SARAH is speaking...";
   speak(answer);
